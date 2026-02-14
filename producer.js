@@ -23,17 +23,16 @@ await producer.send({
     topic: 'Rider-updates',
     messages: [
         { 
-            partition:location.toLowerCase() === 'north'?,
+            partition:location.toLowerCase() === 'north'?0:1,
             key: 'location-update',
             value: JSON.stringify({ name: riderName, loc: location })
         },
     ],
 })
-    })
-
-
+    }).on('close' , async ()=>{
     console.log("Producer Disconnecting...")
-   await producer.disconnect();
+    await producer.disconnect();
+    })
 }
 
 init();
